@@ -11,8 +11,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ['22', '24']
-        os: ['ubuntu-latest', 'windows-latest', 'macos-latest']
+        node: ['22.12.0', '22', '24']
+        os: ['ubuntu-latest', 'windows-latest']
+        include:
+          - os: macos-latest
+            node: '24'
     runs-on: ${{ matrix.os }}
     steps:
       - name: ⬇️ Checkout Code
@@ -37,6 +40,10 @@ jobs:
       - name: Smoke Tests
         run: pnpm run test:smoke
         shell: bash
+
+      - name: Clean Installation Tests
+        if: runner.os == 'Linux'
+        run: pnpm run test:installation
 
       - name: Check Git Context
         if: matrix.os != 'windows-latest'

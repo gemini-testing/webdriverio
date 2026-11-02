@@ -29,3 +29,5 @@ jobs:
         run: pnpm run test:ejslint
         shell: bash
 
+      - name: Release Workflow Tests
+        run: pnpm run test:release
