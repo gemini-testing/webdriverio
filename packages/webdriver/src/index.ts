@@ -150,7 +150,7 @@ export default class WebDriver {
          */
         if (isBidi(options.capabilities || {})) {
             client._bidiHandler?.waitForConnected().then(()=>{
-                client._bidiHandler?.socket.on('message', parseBidiMessage.bind(client))
+                client._bidiHandler?.socket?.on('message', parseBidiMessage.bind(client))
             })
         }
         return client
