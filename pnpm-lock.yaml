@@ -249,6 +249,9 @@ importers:
       '@testplane/wdio-types':
         specifier: workspace:*
         version: link:../packages/wdio-types
+      '@testplane/wdio-utils':
+        specifier: workspace:*
+        version: link:../packages/wdio-utils
       '@testplane/webdriver':
         specifier: workspace:*
         version: link:../packages/webdriver

@@ -50,7 +50,7 @@
     "test:smoke": "pnpm run test:interop",
     "test:e2e:testrunner": "cd ./e2e && npx wdio run ./wdio/wdio.conf.ts",
     "test:e2e:multiremote": "cd ./e2e && npx wdio run ./wdio/wdio-multiremote.conf.ts",
-    "test:e2e:standalone": "vitest --config ./e2e/vitest.config.ts --run standalone",
+    "test:e2e:standalone": "tsx ./e2e/standalone/setup.ts && vitest --config ./e2e/vitest.config.ts --run standalone",
     "test:e2e:webdriver": "cd ./e2e && npx wdio run ./wdio/wdio.local.conf.ts",
     "test:e2e:classic": "cd ./e2e && npx wdio run ./wdio/wdio.classic.conf.ts",
     "test:e2e:cloud": "cd ./e2e && npx wdio run ./wdio/wdio.sauce.conf.ts",
