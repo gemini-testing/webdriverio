@@ -1,4 +1,3 @@
-import os from 'node:os'
 import { afterEach, test, expect } from 'vitest'
 import { startTestPages } from '../__fixtures__/pages.js'
 
@@ -16,16 +15,9 @@ afterEach(async () => {
 })
 
 test('allow to attach to an existing session', async () => {
-    /**
-     * fails in windows due to timeout:
-     * > Command browsingContext.navigate with id 1 (with the following parameter: {"context":"BD746B5679530BC3403539C2FEC5A45A","url":"https://guinea-pig.webdriver.io","wait":"interactive"}) timed out
-     */
-    if (os.platform() === 'win32') {
-        return
-    }
-
     pages = await startTestPages()
     browser = await remote({
+        connectionRetryCount: 0,
         capabilities: {
             browserName: 'chrome',
             'goog:chromeOptions': {
@@ -52,11 +44,13 @@ test('allow to attach to an existing session', async () => {
     expect(await otherBrowser.getTitle()).toBe('two')
 
     await otherBrowser.deleteSession()
+    const closed = browser
+    browser = undefined
 
     /**
      * verify that browser session is deleted
      */
-    const error = await browser.status().catch((err) => err)
+    const error = await closed.status().catch((err) => err)
     expect(error).toBeInstanceOf(Error)
     expect(error.code).toBe('ECONNREFUSED')
 })

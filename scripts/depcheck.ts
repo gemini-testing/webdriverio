@@ -7,16 +7,15 @@ import { EventEmitter } from 'node:events'
 import depcheck from 'depcheck'
 import type { Options, Results } from 'depcheck'
 
-import { getSubPackages } from './utils/helpers.js'
+import release from '../lerna.json' with { type: 'json' }
 
-type IgnoredPackages = Record<string, string[]>
 interface BrokenPackages extends Results {
     package?: string
     packagePath?: string
 }
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
-const packages = getSubPackages()
+const packages = release.packages
 
 /**
  * set proper size of max listener
@@ -25,19 +24,10 @@ EventEmitter.defaultMaxListeners = packages.length + 3
 
 const ROOT_DIR = path.join(__dirname, '..')
 
-const IGNORE_PACKAGES: IgnoredPackages = {
-    'wdio-browser-runner': ['virtual:wdio', 'mocha', '@nuxt/kit', 'unimport', 'unimport/unplugin', '@stencil/core']
-}
-
 const brokenPackages = (await Promise.all(packages.map(async (pkg) => {
-    const packagePath = path.join(ROOT_DIR, 'packages', pkg)
+    const packagePath = path.join(ROOT_DIR, pkg)
     const depcheckOptions: Options = {
         ignorePatterns: ['build', 'tests'],
-    }
-
-    // Workaround for depcheck issue: https://github.com/depcheck/depcheck/issues/526
-    if (IGNORE_PACKAGES[pkg]) {
-        depcheckOptions.ignoreMatches = IGNORE_PACKAGES[pkg]
     }
 
     const result: BrokenPackages = await depcheck(packagePath, depcheckOptions)

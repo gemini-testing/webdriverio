@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config'
+import release from './lerna.json'
 
 export default defineConfig({
     test: {
-        include: ['packages/**/*.test.ts'],
+        include: release.packages.map(dir => `${dir}/**/*.test.ts`),
         /**
          * not to ESM ported packages
          */

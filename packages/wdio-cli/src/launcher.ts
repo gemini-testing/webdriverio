@@ -136,8 +136,8 @@ class Launcher {
              * pre-configure necessary driver for worker threads
              */
             await Promise.all([
-                setupDriver(config, caps),
-                setupBrowser(config, caps)
+                setupDriver({}, []),
+                setupBrowser({}, [])
             ])
 
             exitCode = await this._runMode(config, caps)

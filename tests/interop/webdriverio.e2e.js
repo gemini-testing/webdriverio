@@ -15,8 +15,8 @@ const { remote, attach, multiremote, Key, SevereServiceError } = require('@testp
         }
     })
 
-    await client.url('https://www.google.com/ncr')
-    assert.equal(await client.getTitle(), 'Google')
+    await client.url('data:text/html,<title>WDIO client</title>')
+    assert.equal(await client.getTitle(), 'WDIO client')
     await client.deleteSession()
 })().then(
     () => {

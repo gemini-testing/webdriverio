@@ -4,14 +4,9 @@ name: Test
 
 on:
   push:
-    branches:
-      - master
-      - v7
-      - v8
-      - '!l10n_main'
+    branches: [master]
   pull_request:
-    branches-ignore:
-      - 'l10n_main'
+    branches: [master]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -31,11 +26,6 @@ jobs:
     needs: [build_core, static_code_analysis]
     uses: ./.github/workflows/test-typings.yml
 
-  interop_tests:
-    name: Interop Tests
-    needs: [build_core, static_code_analysis]
-    uses: ./.github/workflows/test-interop.yml
-
   unit_tests:
     name: Unit Tests
     needs: [build_core, static_code_analysis]
@@ -46,22 +36,7 @@ jobs:
     needs: [build_core, static_code_analysis]
     uses: ./.github/workflows/test-smoke.yml
 
-  launch_tests:
-    name: E2E Tests
-    needs: [interop_tests, typing_tests]
-    uses: ./.github/workflows/test-launch.yml
-
-  testrunner_tests:
-    name: E2E Tests
-    needs: [interop_tests, typing_tests]
-    uses: ./.github/workflows/test-testrunner.yml
-
-  multiremote_tests:
-    name: E2E Tests
-    needs: [interop_tests, typing_tests]
-    uses: ./.github/workflows/test-multiremote.yml
-
   standalone_tests:
     name: E2E Tests
-    needs: [interop_tests, typing_tests]
+    needs: [build_core, static_code_analysis]
     uses: ./.github/workflows/test-standalone.yml

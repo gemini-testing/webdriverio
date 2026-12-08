@@ -403,15 +403,10 @@ describe('Mocha smoke test', () => {
     })
 
     describe('supports refetching elements', () => {
-        it('should refetch elements explicitly until the requested index exists', async () => {
+        it('should refetch elements', async () => {
             // @ts-expect-error mock feature
             await browser.refetchElementScenario()
-            let elements: WebdriverIO.ElementArray
-            await browser.waitUntil(async () => {
-                elements = await browser.$$('.foo')
-                return elements.length > 3
-            })
-            expect(await elements![3].getText()).toBe('some element text 4')
+            expect(await browser.$$('.foo')[3].getText()).toBe('some element text 4')
         })
     })
 

@@ -1,5 +1,4 @@
 import fs from 'node:fs/promises'
-import fss from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
 import { parseArgs } from 'node:util'
@@ -29,13 +28,8 @@ const options = {
 
 const { values } = parseArgs({ args, options })
 
-/**
- * parse through all packages and filter based on command parameters
- */
-const projects = (await fs.readdir(
-    path.resolve(rootDir, 'packages')
-    // ignore potential stale/empty package directories left over when switching between branches
-)).filter((dir) => dir !== 'node_modules' && fss.existsSync(path.resolve(rootDir, 'packages', dir, 'package.json')))
+const releaseConfig = JSON.parse(await fs.readFile(path.join(rootDir, 'lerna.json'), 'utf8')) as { packages: string[] }
+const projects = releaseConfig.packages.map(dir => path.basename(dir))
 
 const packages = (
     await Promise.all(

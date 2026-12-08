@@ -16,7 +16,7 @@ jobs:
         uses: ./.github/workflows/actions/get-core-dependencies
 
       - name: 👷 Bootstrap Packages
-        run: pnpm run setup
+        run: pnpm run build
         shell: bash
         env:
           NODE_ENV: production
@@ -26,4 +26,4 @@ jobs:
         with:
           name: webdriverio
           output: webdriverio-build.zip
-          paths: packages/*/build packages/*/cjs
+          paths: packages/*/build
