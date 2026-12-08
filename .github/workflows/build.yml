@@ -16,15 +16,14 @@ jobs:
         uses: ./.github/workflows/actions/get-core-dependencies
 
       - name: 👷 Bootstrap Packages
-        run: pnpm run setup
+        run: pnpm run build
         shell: bash
         env:
           NODE_ENV: production
-          GITHUB_AUTH: ${{ secrets.GITHUB_TOKEN }}
 
       - name: ⬆️ Upload Build Artifacts
         uses: ./.github/workflows/actions/upload-archive
         with:
           name: webdriverio
           output: webdriverio-build.zip
-          paths: packages/*/build packages/*/cjs
+          paths: packages/*/build

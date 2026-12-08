@@ -1,0 +1,8 @@
+<!doctype html>
+<title>Shadow tree</title>
+<script>
+    const host = document.createElement('section')
+    const root = host.attachShadow({ mode: 'open' })
+    root.innerHTML = '<button class="inside-shadow">Shadow button</button>'
+    document.documentElement.append(host)
+</script>

@@ -1,24 +1,23 @@
-import os from 'node:os'
-import { test, expect } from 'vitest'
-/**
- * in order to run this file make sure you have `webdriverio`
- * installed using NPM before running it:
- *
- *   $ npm install webdriverio
- *
- */
+import { afterEach, test, expect } from 'vitest'
+import { startTestPages } from '../__fixtures__/pages.js'
+
 import { remote, attach } from '@testplane/webdriverio'
 
-test('allow to attach to an existing session', async () => {
-    /**
-     * fails in windows due to timeout:
-     * > Command browsingContext.navigate with id 1 (with the following parameter: {"context":"BD746B5679530BC3403539C2FEC5A45A","url":"https://guinea-pig.webdriver.io","wait":"interactive"}) timed out
-     */
-    if (os.platform() === 'win32') {
-        return
-    }
+let browser: WebdriverIO.Browser | undefined
+let pages: Awaited<ReturnType<typeof startTestPages>> | undefined
 
-    const browser = await remote({
+afterEach(async () => {
+    try {
+        await browser?.deleteSession().catch(() => {})
+    } finally {
+        await pages?.close()
+    }
+})
+
+test('allow to attach to an existing session', async () => {
+    pages = await startTestPages()
+    browser = await remote({
+        connectionRetryCount: 0,
         capabilities: {
             browserName: 'chrome',
             'goog:chromeOptions': {
@@ -27,7 +26,7 @@ test('allow to attach to an existing session', async () => {
         }
     })
 
-    await browser.url('https://guinea-pig.webdriver.io')
+    await browser.url(pages.url)
     expect(await browser.getTitle()).toBe('WebdriverJS Testpage')
     const origContextTree = await browser.browsingContextGetTree({ maxDepth: 1 })
     expect(origContextTree.contexts).toHaveLength(1)
@@ -41,15 +40,17 @@ test('allow to attach to an existing session', async () => {
     /**
      * can open other pages which requires e.g. network manager to be reinitialized correctly
      */
-    await otherBrowser.url('https://guinea-pig.webdriver.io/two.html')
+    await otherBrowser.url(`${pages.url}/two.html`)
     expect(await otherBrowser.getTitle()).toBe('two')
 
     await otherBrowser.deleteSession()
+    const closed = browser
+    browser = undefined
 
     /**
      * verify that browser session is deleted
      */
-    const error = await browser.status().catch((err) => err)
-    expect(error.message).not.toBe('ChromeDriver ready for new sessions.')
-    expect(error.message).toEqual(expect.stringContaining('Request failed with error code ECONNREFUSED'))
+    const error = await closed.status().catch((err) => err)
+    expect(error).toBeInstanceOf(Error)
+    expect(error.code).toBe('ECONNREFUSED')
 })

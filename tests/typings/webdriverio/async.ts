@@ -1,6 +1,5 @@
 import { expectType } from 'tsd'
 
-import allure from '@wdio/allure-reporter'
 import { remote, multiremote, SevereServiceError, Key } from '@testplane/webdriverio'
 import type { ClickOptions, TouchAction, Selector, Action } from '@testplane/webdriverio'
 import type { DetailedContext } from '@testplane/wdio-protocols'
@@ -424,8 +423,8 @@ async function bar() {
         method: 'get',
         requestHeaders: { foo: 'bar' }
     })
-    mock.abort(true)
-    mock.abortOnce()
+    mock.abort('Failed')
+    mock.abortOnce('Failed')
     mock.clear()
     mock.respond('/other/resource.jpg')
     mock.respond('/other/resource.jpg', {
@@ -441,8 +440,10 @@ async function bar() {
     })
     mock.restore()
     const match = mock.calls[0]
-    match.isBlocked
-    match.response.content
+    match.url
+    match.statusCode
+    match.responseHeaders
+    match.body
 
     // async chain API
     expectType<WebdriverIO.Element>(
@@ -499,7 +500,7 @@ async function bar() {
     }
     const panels = await browser.$$('foo')
     for (const panel of panels) {
-        await expect(panel).toHaveAttr('class', 'false')
+        expectType<WebdriverIO.Element>(panel)
     }
 
     type Random = {
@@ -597,10 +598,5 @@ function testSevereServiceError_noParameters() {
 function testSevereServiceError_stringParameter() {
     throw new SevereServiceError('Something happened.')
 }
-
-// allure-reporter
-allure.addFeature('')
-// @ts-expect-error
-allure.addDescription('with wrong param:', 123)
 
 export default {}
