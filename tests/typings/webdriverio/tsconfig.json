@@ -2,6 +2,7 @@
   "compilerOptions": {
     "outDir": "dist",
     "noImplicitAny": true,
+    "strictFunctionTypes": true,
     "lib": ["es2020", "DOM"],
     "module": "NodeNext",
     "moduleResolution": "Node16",
@@ -10,19 +11,8 @@
       "node",
       "@testplane/webdriverio",
       "@testplane/wdio-utils",
-      "@testplane/wdio-types",
-      "@wdio/globals/types",
-      "@wdio/allure-reporter",
-      "@wdio/appium-service",
-      "@wdio/browserstack-service",
-      "@wdio/lighthouse-service",
-      "@wdio/firefox-profile-service",
-      "@wdio/static-server-service",
-      "@wdio/testingbot-service",
-      "@wdio/sauce-service",
-      "@wdio/sumologic-reporter",
-      "@wdio/shared-store-service"
+      "@testplane/wdio-types"
     ]
   },
-  "include": ["./*.ts"]
+  "include": ["ambient-definition.d.ts", "async.ts", "capabilityOptions.ts", "commands.ts", "devtools.ts"]
 }

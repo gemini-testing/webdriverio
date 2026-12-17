@@ -3,7 +3,7 @@
   "type": "commonjs",
   "private": true,
   "scripts": {
-    "test": "run-s test:*",
+    "test": "run-s test:webdriverio test:webdriver",
     "test:webdriverio": "node ./webdriverio.e2e.js",
     "test:webdriver": "node ./webdriver.e2e.js",
     "test:cucumber-framework": "node ./cucumber-framework.e2e.js",

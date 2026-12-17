@@ -13,8 +13,8 @@ assert.equal(typeof command, 'function')
         }
     })
 
-    await client.navigateTo('https://www.google.com/ncr')
-    assert.equal(await client.getTitle(), 'Google')
+    await client.navigateTo('data:text/html,<title>WDIO client</title>')
+    assert.equal(await client.getTitle(), 'WDIO client')
     await client.deleteSession()
 })().then(
     () => {
