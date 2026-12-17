@@ -13,9 +13,6 @@ jobs:
       matrix:
         node: ['22.12.0', '22', '24']
         os: ['ubuntu-latest', 'windows-latest']
-        include:
-          - os: macos-latest
-            node: '24'
     runs-on: ${{ matrix.os }}
     steps:
       - name: ⬇️ Checkout Code

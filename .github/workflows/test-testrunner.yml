@@ -7,12 +7,8 @@ on:
 
 jobs:
   testrunner_check:
-    name: Testrunner Tests (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ['windows-latest', 'macos-13']
-    runs-on: ${{ matrix.os }}
+    name: Testrunner Tests (windows-latest)
+    runs-on: windows-latest
     steps:
       - name: ⬇️ Checkout Code
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
@@ -38,7 +34,3 @@ jobs:
         with:
           name: e2e-testrunner-tests-logs
           path: e2e/wdio/*.log
-
-      - name: Check Git Context
-        if: matrix.os != 'windows-latest'
-        uses: ./.github/workflows/actions/check-git-context

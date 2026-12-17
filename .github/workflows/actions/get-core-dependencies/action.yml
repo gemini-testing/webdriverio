@@ -11,9 +11,7 @@ runs:
     - name: 🐢 Setup Node
       uses: actions/setup-node@v4
       with:
-        # macOS E2E suites use the same Node major as the single macOS unit/smoke leg.
-        node-version: ${{ runner.os == 'macOS' && '24' || '' }}
-        node-version-file: ${{ runner.os != 'macOS' && '.nvmrc' || '' }}
+        node-version-file: '.nvmrc'
         cache: 'pnpm'
 
     - name: 🏗️ Install Dependencies
